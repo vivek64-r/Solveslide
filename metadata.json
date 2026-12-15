@@ -1,0 +1,6 @@
+{
+  "name": "VidyaDeck",
+  "description": "AI Presentation & Question Generator SaaS Platform for Indian students, teachers, coaching institutes, and business teams.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

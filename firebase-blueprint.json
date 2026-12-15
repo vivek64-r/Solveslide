@@ -1,0 +1,325 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, role, subscription tier, and credit balance.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "institution": { "type": "string", "maxLength": 160 },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Hindi", "Hinglish"] },
+        "role": { "type": "string", "enum": ["user", "premium", "institute", "admin", "super_admin"] },
+        "planId": { "type": "string", "enum": ["free", "plus", "pro", "institute"] },
+        "credits": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "planId", "credits", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin role record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "Presentation": {
+      "title": "Presentation",
+      "description": "Editable slide presentation using canonical JSON slide model.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "className": { "type": "string", "maxLength": 60 },
+        "language": { "type": "string", "maxLength": 40 },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "4:3", "A4"] },
+        "slideCount": { "type": "number" },
+        "slides": { "type": "array" },
+        "favorite": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "aspectRatio", "slideCount", "slides", "status", "createdAt", "updatedAt"]
+    },
+    "QuestionSet": {
+      "title": "QuestionSet",
+      "description": "Generated question set or formatted exam question paper.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "mode": { "type": "string", "enum": ["ai", "upload", "combined", "paper"] },
+        "className": { "type": "string", "maxLength": 60 },
+        "board": { "type": "string", "maxLength": 80 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "chapter": { "type": "string", "maxLength": 160 },
+        "language": { "type": "string", "maxLength": 40 },
+        "difficulty": { "type": "string", "maxLength": 40 },
+        "totalMarks": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "institutionName": { "type": "string", "maxLength": 160 },
+        "instructions": { "type": "array" },
+        "questions": { "type": "array" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "mode", "subject", "language", "questions", "createdAt", "updatedAt"]
+    },
+    "QuestionBankItem": {
+      "title": "QuestionBankItem",
+      "description": "Reusable individual question saved in a user's searchable Question Bank.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "questionText": { "type": "string", "maxLength": 4000 },
+        "questionType": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["objective", "subjective"] },
+        "className": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "chapter": { "type": "string", "maxLength": 160 },
+        "topic": { "type": "string", "maxLength": 160 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "language": { "type": "string", "maxLength": 40 },
+        "marks": { "type": "number" },
+        "options": { "type": "array" },
+        "correctAnswer": { "type": "string", "maxLength": 2000 },
+        "explanation": { "type": "string", "maxLength": 4000 },
+        "provenance": { "type": "string", "enum": ["ai_generated", "user_provided", "verified_pyq", "from_upload", "adapted"] },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "questionText", "questionType", "category", "subject", "difficulty", "language", "marks", "provenance", "createdAt", "updatedAt"]
+    },
+    "SlideTemplate": {
+      "title": "SlideTemplate",
+      "description": "Reusable structured presentation template with named layouts and placeholders.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "domain": { "type": "string", "enum": ["Education", "Business"] },
+        "category": { "type": "string", "maxLength": 80 },
+        "aspectRatio": { "type": "string", "enum": ["16:9", "4:3", "A4"] },
+        "isPremium": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "theme": { "type": "object" },
+        "layouts": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "domain", "category", "aspectRatio", "isPremium", "isPublic", "theme", "layouts", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI Chat assistant thread storing natural-language Hindi/English messages and extracted intent.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "messages": { "type": "array" },
+        "detectedIntent": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "messages", "createdAt", "updatedAt"]
+    },
+    "UploadedDoc": {
+      "title": "UploadedDoc",
+      "description": "Extracted text and OCR metadata from uploaded PDF, DOCX, TXT, or image files.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "mimeType": { "type": "string", "maxLength": 120 },
+        "sizeBytes": { "type": "number" },
+        "pageCount": { "type": "number" },
+        "extractedText": { "type": "string", "maxLength": 200000 },
+        "uncertainSegments": { "type": "array" },
+        "ocrUsed": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["processed", "review_needed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fileName", "mimeType", "sizeBytes", "extractedText", "status", "createdAt"]
+    },
+    "DownloadRecord": {
+      "title": "DownloadRecord",
+      "description": "Export and download history record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "format": { "type": "string", "enum": ["PPTX", "PDF", "PPTX+PDF", "PAPER_PDF", "ANSWER_KEY_PDF"] },
+        "sourceType": { "type": "string", "enum": ["presentation", "question_set"] },
+        "sourceId": { "type": "string", "maxLength": 128 },
+        "aspectRatio": { "type": "string", "maxLength": 20 },
+        "qualityScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "format", "sourceType", "sourceId", "createdAt"]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Audited credit ledger entry for AI usage, refunds, or admin adjustments.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["deduction", "refund", "grant", "admin_adjustment", "plan_renewal"] },
+        "operation": { "type": "string", "maxLength": 120 },
+        "reason": { "type": "string", "maxLength": 300 },
+        "balanceAfter": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "amount", "type", "operation", "balanceAfter", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "User support ticket.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "email", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-specific in-app notification.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["generation", "export", "credits", "billing", "announcement"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "body", "category", "read", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Platform-wide announcement managed by admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "active", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Admin-managed discount coupon.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40 },
+        "discountPercent": { "type": "number" },
+        "maxRedemptions": { "type": "number" },
+        "redeemedCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "maxRedemptions", "redeemedCount", "active", "createdAt"]
+    },
+    "SystemSetting": {
+      "title": "SystemSetting",
+      "description": "Admin-configurable platform settings (credit pricing, plans, AI model, ads, feature flags).",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "maxLength": 80 },
+        "value": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "value", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "format": "email", "maxLength": 254 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "action", "details", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact form inquiry.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "organization": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 3000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "BookChapter": {
+      "title": "BookChapter",
+      "description": "Admin-uploaded textbook chapter content used by AI to generate slides and questions.",
+      "type": "object",
+      "properties": {
+        "board": { "type": "string", "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "bookTitle": { "type": "string", "maxLength": 160 },
+        "chapterName": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "maxLength": 40 },
+        "content": { "type": "string", "maxLength": 120000 },
+        "fileName": { "type": "string", "maxLength": 240 },
+        "isPublic": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["board", "className", "subject", "chapterName", "language", "content", "isPublic", "createdBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private user profile and wallet." },
+    "/admins/{adminId}": { "schema": "AdminRecord", "description": "Authoritative admin lookup." },
+    "/presentations/{presentationId}": { "schema": "Presentation", "description": "User-owned presentations." },
+    "/questionSets/{setId}": { "schema": "QuestionSet", "description": "User-owned question sets and papers." },
+    "/questionBank/{questionId}": { "schema": "QuestionBankItem", "description": "User-owned searchable question bank." },
+    "/templates/{templateId}": { "schema": "SlideTemplate", "description": "System and user-owned slide templates." },
+    "/conversations/{conversationId}": { "schema": "Conversation", "description": "User-owned AI chat threads." },
+    "/uploadedDocs/{docId}": { "schema": "UploadedDoc", "description": "User-owned extracted document uploads." },
+    "/downloads/{downloadId}": { "schema": "DownloadRecord", "description": "User-owned download history." },
+    "/creditTransactions/{txId}": { "schema": "CreditTransaction", "description": "User credit transaction ledger." },
+    "/supportTickets/{ticketId}": { "schema": "SupportTicket", "description": "User support tickets." },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User-specific notifications." },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Public active platform announcements." },
+    "/coupons/{couponId}": { "schema": "Coupon", "description": "Admin-managed promotional coupons." },
+    "/systemSettings/{settingId}": { "schema": "SystemSetting", "description": "Platform configuration." },
+    "/auditLogs/{logId}": { "schema": "AuditLog", "description": "Admin audit trail." },
+    "/contactMessages/{messageId}": { "schema": "ContactMessage", "description": "Public contact submissions." },
+    "/bookChapters/{chapterId}": { "schema": "BookChapter", "description": "Admin-uploaded textbook chapters available for AI slide & question generation." }
+  }
+}
